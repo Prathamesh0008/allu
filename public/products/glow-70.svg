@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect x="95" y="200" width="760" height="350" rx="26" fill="#f8fafc"/>
+  <rect x="140" y="440" width="640" height="90" rx="20" fill="#fce7f3"/>
+  <text x="145" y="300" fill="#0f766e" font-size="62" font-family="Arial" font-weight="700">GLOW GHK-CU</text>
+  <text x="145" y="370" fill="#0f172a" font-size="45" font-family="Arial" font-weight="700">ALLUVI</text>
+  <text x="145" y="430" fill="#1e293b" font-size="34" font-family="Arial">70mg (R&amp;D Only)</text>
+  <rect x="885" y="255" width="190" height="58" rx="10" fill="#93c5fd"/>
+  <rect x="885" y="340" width="190" height="58" rx="10" fill="#60a5fa"/>
+  <text x="930" y="292" fill="#0f172a" font-size="28" font-family="Arial" font-weight="700">GLOW</text>
+  <text x="930" y="377" fill="#0f172a" font-size="28" font-family="Arial" font-weight="700">GLOW</text>
+</svg>

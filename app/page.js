@@ -44,25 +44,25 @@ const storeProducts = [
     id: "retatrutide-20",
     name: "Retatrutide 20mg (R&D Only)",
     price: 125,
-    image: "/products/retatrutide-20.jpg",
+    image: "/products/retatrutide-20.svg",
   },
   {
     id: "retatrutide-40",
     name: "Retatrutide 40mg (R&D Only)",
     price: 195,
-    image: "/products/retatrutide-40.jpg",
+    image: "/products/retatrutide-40.svg",
   },
   {
     id: "glow-70",
     name: "Glow 70mg (R&D Only)",
     price: 75,
-    image: "/products/glow-70.jpg",
+    image: "/products/glow-70.svg",
   },
   {
     id: "tirzepatide-40",
     name: "Tirzepatide 40mg (R&D Only)",
     price: 115,
-    image: "/products/tirzepatide-40.jpg",
+    image: "/products/tirzepatide-40.svg",
   },
 ];
 
@@ -539,13 +539,10 @@ export default function Home() {
           <div className="grid gap-6 sm:grid-cols-2">
             {storeProducts.map((item) => (
               <article key={item.id} className="glass-card overflow-hidden rounded-3xl">
-                <div
-                  className="flex h-52 items-end bg-slate-900 bg-cover bg-center p-4"
-                  style={{
-                    backgroundImage: `linear-gradient(180deg, rgba(6,10,18,0.1), rgba(6,10,18,0.68)), url('${item.image}')`,
-                  }}
-                >
-                  <span className="rounded-full border border-white/25 bg-black/35 px-3 py-1 text-[11px] tracking-[0.2em] text-emerald-200 uppercase">
+                <div className="relative h-52 overflow-hidden bg-slate-900">
+                  <img src={item.image} alt={item.name} className="h-full w-full object-cover" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#07101f]/70 via-transparent to-transparent" />
+                  <span className="absolute bottom-4 left-4 rounded-full border border-white/25 bg-black/35 px-3 py-1 text-[11px] tracking-[0.2em] text-emerald-200 uppercase">
                     R&D
                   </span>
                 </div>
