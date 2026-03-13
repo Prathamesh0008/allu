@@ -7,10 +7,13 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, OrbitControls, Sphere } from "@react-three/drei";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Footer from "../components/Footer";
+import SiteHeader from "../components/SiteHeader";
+import { NAV_LINKS } from "../components/navLinks";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const GlobalDistributionMap = dynamic(() => import("./components/GlobalDistributionMap"), {
+const GlobalDistributionMap = dynamic(() => import("../components/GlobalDistributionMap"), {
   ssr: false,
 });
 
@@ -86,13 +89,6 @@ const news = [
     title: "New Peptide Manufacturing Suite Achieves Full Validation",
     date: "January 22, 2026",
   },
-];
-
-const navLinks = [
-  { label: "About Us", href: "#about" },
-  { label: "Shop", href: "#shop" },
-  { label: "Refund Policy", href: "#refund" },
-  { label: "Shipping Policy", href: "#shipping" },
 ];
 
 function SyringeScene() {
@@ -214,7 +210,6 @@ export default function Home() {
   const appleShowcaseRef = useRef(null);
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
   const [cart, setCart] = useState([]);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const particles = useMemo(
     () =>
       [...Array(24)].map((_, i) => ({
@@ -318,51 +313,7 @@ export default function Home() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
     >
-      <header className="fixed top-3 left-1/2 z-50 w-[94%] max-w-6xl -translate-x-1/2">
-        <nav className="flex h-[50px] items-center justify-between rounded-full border border-emerald-300/20 bg-[#0f1822]/90 px-4 shadow-[0_8px_30px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:px-6">
-          <a
-            href="#"
-            className="bg-gradient-to-r from-[#7cffb2] via-[#00c2a8] to-[#ffb84d] bg-clip-text text-xl font-extrabold tracking-tight text-transparent md:text-2xl"
-          >
-            ALLUVI
-          </a>
-          <div className="hidden items-center gap-10 md:flex">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="text-sm font-medium text-emerald-100/75 transition hover:text-emerald-200"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-          <button
-            type="button"
-            className="rounded-md border border-emerald-300/30 px-3 py-1 text-xs text-emerald-100 md:hidden"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label="Toggle menu"
-          >
-            Menu
-          </button>
-        </nav>
-        {mobileMenuOpen && (
-          <div className="mt-2 rounded-2xl border border-emerald-300/20 bg-[#0f1822]/95 p-3 backdrop-blur-xl md:hidden">
-            <div className="flex flex-col gap-2">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="rounded-lg px-3 py-2 text-sm text-emerald-100/80 hover:bg-white/5 hover:text-emerald-200"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
-      </header>
+      <SiteHeader activePath="/" />
 
       <section
         ref={heroRef}
@@ -435,14 +386,7 @@ export default function Home() {
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           </div>
         </div>
-        <div className="pointer-events-none absolute bottom-8 left-1/2 hidden -translate-x-1/2 md:block">
-          <div className="flex flex-col items-center gap-2">
-            <span className="text-[10px] tracking-[0.32em] text-slate-300 uppercase">Scroll</span>
-            <div className="relative h-10 w-6 rounded-full border border-white/35">
-              <span className="mouse-dot absolute top-2 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-emerald-300 shadow-[0_0_12px_#00c2a8]" />
-            </div>
-          </div>
-        </div>
+        
       </section>
 
       <section id="about" className="px-4 py-16 sm:px-6 md:px-12 md:py-24 lg:px-20">
@@ -718,7 +662,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="shipping" className="px-4 pt-16 pb-24 sm:px-6 md:px-12 md:pt-24 lg:px-20">
+      <section id="contact" className="px-4 pt-16 pb-24 sm:px-6 md:px-12 md:pt-24 lg:px-20">
         <SectionHeading
           eyebrow="Contact"
           title="Connect With Our Scientific Team"
@@ -756,6 +700,8 @@ export default function Home() {
         </div>
       </section>
 
+      <Footer links={NAV_LINKS} />
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -772,6 +718,3 @@ export default function Home() {
     </motion.main>
   );
 }
-
-
-

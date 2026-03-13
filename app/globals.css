@@ -32,15 +32,11 @@ h4 {
 .bg-grid {
   background-image:
     radial-gradient(circle at 20% 20%, rgba(0, 194, 168, 0.18), transparent 30%),
-    radial-gradient(circle at 84% 8%, rgba(255, 184, 77, 0.17), transparent 26%),
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    radial-gradient(circle at 84% 8%, rgba(255, 184, 77, 0.17), transparent 26%);
   background-size:
     auto,
-    auto,
-    36px 36px,
-    36px 36px;
-  background-position: 0 0, 0 0, 0 0, 0 0;
+    auto;
+  background-position: 0 0, 0 0;
 }
 
 .glass-card {
